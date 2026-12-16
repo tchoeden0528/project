@@ -19,7 +19,6 @@ mergeSwaps = 0
 quickComparisons = 0
 quickSwaps = 0
 
-
 def bubbleSort(lst):
     steps = []
     comparisons = 0
@@ -38,7 +37,6 @@ def bubbleSort(lst):
                 swaps = swaps + 1
                 steps.append([list(lst2), j, j + 1, "red", comparisons, swaps])
     return steps
-
 
 def selectionSort(lst):
     steps = []
@@ -61,7 +59,6 @@ def selectionSort(lst):
         steps.append([list(lst2), i, smallest, "red", comparisons, swaps])
     return steps
 
-
 def insertionSort(lst):
     steps = []
     comparisons = 0
@@ -81,7 +78,6 @@ def insertionSort(lst):
                 steps.append([list(lst2), j - 1, j, "red", comparisons, swaps])
     return steps
 
-
 def mergeSort(lst):
     global mergeComparisons, mergeSwaps
     mergeComparisons = 0
@@ -92,7 +88,6 @@ def mergeSort(lst):
         lst2.append(lst[i])
     mergeSortHelper(lst2, 0, len(lst2), steps)
     return steps
-
 
 def mergeSortHelper(lst2, start, end, steps):
     global mergeComparisons, mergeSwaps
@@ -124,7 +119,6 @@ def mergeSortHelper(lst2, start, end, steps):
         mergeSwaps = mergeSwaps + 1
         steps.append([list(lst2), start + k, start + k, "red", mergeComparisons, mergeSwaps])
 
-
 def quickSort(lst):
     global quickComparisons, quickSwaps
     quickComparisons = 0
@@ -135,7 +129,6 @@ def quickSort(lst):
         lst2.append(lst[i])
     quickSortHelper(lst2, 0, len(lst2) - 1, steps)
     return steps
-
 
 def quickSortHelper(lst2, low, high, steps):
     global quickComparisons, quickSwaps
@@ -160,7 +153,6 @@ def quickSortHelper(lst2, low, high, steps):
         quickSortHelper(lst2, low, i - 1, steps)
         quickSortHelper(lst2, i + 1, high, steps)
 
-
 def drawLeft(numbers, a, b, color):
     leftCanvas.delete("all")
     for i in range(len(numbers)):
@@ -175,7 +167,6 @@ def drawLeft(numbers, a, b, color):
             c = "#00a888"
         leftCanvas.create_rectangle(x + 1, 260 - height, x + barWidth - 1, 260, fill=c, outline="")
 
-
 def drawRight(numbers, a, b, color):
     rightCanvas.delete("all")
     for i in range(len(numbers)):
@@ -189,7 +180,6 @@ def drawRight(numbers, a, b, color):
         if color == "green":
             c = "#00a888"
         rightCanvas.create_rectangle(x + 1, 260 - height, x + barWidth - 1, 260, fill=c, outline="")
-
 
 def newList():
     global lst, leftSteps, rightSteps, leftIndex, rightIndex, running, winner
@@ -224,7 +214,6 @@ def newList():
     drawLeft(lst, -1, -1, "")
     drawRight(lst, -1, -1, "")
 
-
 def makeSteps():
     global leftSteps, rightSteps
     if leftCombo.get() == "Bubble Sort":
@@ -258,7 +247,6 @@ def makeSteps():
     elif rightCombo.get() == "Quick Sort":
         rightSteps = quickSort(lst)
         rightTitle.config(text="Quick Sort   (worst O(n log n)*, best O(n log n))")
-
 
 def doStep():
     global leftIndex, rightIndex, winner, running
@@ -298,7 +286,6 @@ def doStep():
         else:
             messageLabel.config(text=rightCombo.get() + " wins! It did " + str(round(leftWork / rightWork, 1)) + "x less work (" + str(rightWork) + " vs " + str(leftWork) + " steps).")
 
-
 def startRace():
     global running
     if running == True:
@@ -321,7 +308,6 @@ def startRace():
         except:
             break
 
-
 def stepClick():
     global running
     running = False
@@ -329,7 +315,6 @@ def stepClick():
     if leftSteps == [] or rightSteps == []:
         makeSteps()
     doStep()
-
 
 root = Tk()
 root.title("Sorting Race")
